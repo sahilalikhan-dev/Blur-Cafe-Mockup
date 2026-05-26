@@ -1,0 +1,368 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+    max-width: 100%;
+    border: none;
+    scroll-behavior: smooth;
+    font-family: "poppins", sans-serif;
+}
+
+:root{
+    --main-color: #896448;
+    --primary-color: #5D3721; 
+    --secondary-color: #26150D;
+    --text-color: #a97c50;
+    --span-color: #AB8D6F;
+    --blur-effect: #6b6b6b33;
+}
+
+html{
+    background-image: url(Images/Herobg.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: fixed;
+}
+
+body{
+    background: var(--blur-effect);
+    backdrop-filter: blur(50px);}
+
+.navbar{
+    padding: 18px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-left{
+    width: 150px;
+    padding: 16px;
+    background:url(Images/Logo\ Txt.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.nav-link{
+    color: var(--text-color);
+    position: relative;
+    padding: 2.5px 10px;
+    font-weight: 700;
+}
+
+.nav-link::after{
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--text-color);
+    transition: width .5s ease;
+}
+
+.nav-link:hover::after{
+    width: 100%;
+}
+
+.order{
+    color: var(--text-color);
+    background: var(--secondary-color);
+    border-radius: 30px;
+    padding: 8px 30px;
+    font-weight: 700;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+.order:hover{
+    background: var(--span-color);
+    color: var(--secondary-color);
+    box-shadow: 0 0 20px 3px var(--span-color);
+}
+
+.main-section{
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: left;
+    padding-top: 100px;
+}
+
+.main-head{
+    font-size: 50px;
+    color: var(--text-color);
+}
+
+.main-head span{
+    color: var(--primary-color);
+}
+
+.main-right{
+    background: url(Images/hero-left.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    padding: 200px;
+}
+
+.menu-btn{
+    padding: 10px 25px;
+    background: var(--secondary-color);
+    color: var(--span-color);
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 2px 2px 40px var(--secondary-color);
+    transition: 0.3s ease;
+}
+
+.menu-btn:hover{
+    box-shadow: 0 0 0;
+    color: var(--secondary-color);
+    background: var(--span-color);
+}
+
+.icons{
+    margin: 15px 2px;
+    font-size: 23px;
+    color: var(--secondary-color);
+}
+
+.icons i{
+    background: var(--span-color);
+    margin: 0 2px;
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.icons i:hover{
+    color: var(--span-color);
+    background: var(--secondary-color);
+}
+
+.items-wrapper{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    gap: 30px;
+    padding: 150px 50px;
+}
+
+.menu-card{
+    position: relative;
+    width: 950px;
+    height: 300px;
+    background: var(--span-color);
+    border-radius: 25px;
+    padding: 80px 20px 20px;
+    margin: 10px;
+    text-align: center;
+}
+
+.menupic{
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px black;
+    top: -50px;
+    left: 50%;
+}
+
+.menu-card h3{
+    color: var(--secondary-color);
+    text-align: left;
+    font-size: 24px;
+    padding-top: 40px;
+}
+
+.card-desc {
+    color: var(--secondary-color);
+    text-align: left;
+    font-size: 15px;
+}
+
+.cart{
+    padding: 45px 0;
+}
+
+.cart i{
+    color: var(--secondary-color);
+    background: var(--main-color);
+    padding: 10px;
+    border-radius: 50%;
+}
+
+.price{
+    width: 40%;
+    position: relative;
+    bottom: 20px;
+    left: 30%;
+    background: var(--secondary-color);
+    color: rgb(250, 239, 229);
+    padding: 5px 12px;
+    border-radius: 13px;
+}
+
+.menu-text{
+    color: var(--span-color);
+    text-align: left;
+}
+
+.menu-text h2{
+    font-size: 30px;
+    color: var(--text-color);
+}
+
+.learn-more{
+    padding:10px;
+    color: var(--span-color);
+    margin-top: 10px;
+    background: var(--secondary-color);
+    border-radius: 17px;
+    box-shadow: 0 0 30px var(--secondary-color);
+    font-weight: 700;
+    transition: all .3s ;
+}
+
+.learn-more:hover{
+    color: var(--secondary-color);
+    background: var(--span-color);
+    box-shadow: none;
+}
+
+.learn-more-section{
+    display: flex;
+    justify-content: space-evenly;
+    padding: 150px 0;
+    align-items: center;
+    gap: 70px;
+}
+
+.learn-more-txt{
+    padding: 40px 0 40px 70px;
+    width: 50%;
+}
+
+.learn-more-txt h2{
+    color: var(--main-color);
+    font-size: 40px;
+}
+
+.learn-more-txt p{
+    color: var(--span-color);
+}
+
+.img-sec{
+    display: flex;
+    justify-content: center;
+    width: 50%;
+}
+
+.learn-more-img{
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgb(34, 34, 34);
+}
+
+.price-tag{
+    color: var(--secondary-color);
+    background: rgba(236, 236, 236, 0.712);
+    position: absolute;
+    right:13%;
+    border-radius: 25px;
+    box-shadow: 0 0 5px rgb(44, 44, 44);
+    padding: 20px;
+}
+
+.lets-talk{
+    gap: 60px;
+}
+
+.lets-talk-upper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 60px;
+}
+
+.lets-talk-txt{
+    color: var(--text-color);
+}
+
+.lets-talk-txt h2{
+    font-size: 25px;
+}
+
+.lets-talk-txt p{
+    font-size: 17px;
+}
+
+.line{
+    border: 1px solid var(--span-color);
+    width: 93%;
+    position: relative;
+    left: 48px;
+    margin: 30px 0;
+}
+
+.lets-talk-bottom p{
+    width: 80%;
+    padding: 0 60px 60px 60px ;
+    color: var(--text-color);
+}
+
+footer{
+    border-top: 1px solid var(--blur-effect);
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    padding: 60px;
+    gap: 40px;
+}
+
+.logo{    
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 6px solid var(--secondary-color);
+}
+
+.links-sec{
+    width: 80%;
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.sections{
+    width: 20%;
+
+}
+
+.sections h2{
+    color: var(--primary-color);
+}
+
+.sections a{
+    display: block;
+    color: var(--span-color);
+    padding: 5px;
+}

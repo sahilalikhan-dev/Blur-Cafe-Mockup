@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Background rounded square -->
+  <rect width="64" height="64" rx="14" fill="#26150D"/>
+  
+  <!-- Cup body -->
+  <rect x="14" y="28" width="30" height="24" rx="4" fill="#896448"/>
+  
+  <!-- Cup handle -->
+  <path d="M44 34 Q54 34 54 44 Q54 54 44 54" stroke="#AB8D6F" stroke-width="4" fill="none" stroke-linecap="round"/>
+  
+  <!-- Saucer -->
+  <ellipse cx="29" cy="54" rx="20" ry="4" fill="#5D3721"/>
+  
+  <!-- Coffee inside cup -->
+  <rect x="18" y="32" width="22" height="16" rx="3" fill="#5D3721"/>
+  
+  <!-- Latte art -->
+  <ellipse cx="29" cy="39" rx="8" ry="4" fill="none" stroke="#AB8D6F" stroke-width="1.5"/>
+  <circle cx="29" cy="39" r="2" fill="#AB8D6F"/>
+  
+  <!-- Steam -->
+  <path d="M20 26 Q18 20 20 14" stroke="#AB8D6F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M29 24 Q27 17 29 10" stroke="#AB8D6F" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M38 26 Q36 20 38 14" stroke="#AB8D6F" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>

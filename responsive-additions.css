@@ -1,0 +1,424 @@
+/* ============================================
+   HAMBURGER MENU BUTTON (HTML mein add karein)
+   ============================================
+   Navbar ke andar .nav-right se pehle yeh add karein:
+   
+   <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+       <span></span>
+       <span></span>
+       <span></span>
+   </div>
+
+   Aur script.js mein:
+   function toggleMenu() {
+       document.querySelector('.links').classList.toggle('open');
+       document.querySelector('.hamburger').classList.toggle('active');
+   }
+============================================ */
+
+/* ============================================
+   HAMBURGER STYLES
+============================================ */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 5px;
+    z-index: 1100;
+}
+
+.hamburger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: var(--span-color);
+    border-radius: 3px;
+    transition: all 0.35s ease;
+    transform-origin: center;
+}
+
+.hamburger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+.hamburger.active span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0);
+}
+.hamburger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+
+/* ============================================
+   LARGE DESKTOP (1200px+) — already fine
+============================================ */
+
+
+/* ============================================
+   TABLET (max-width: 1024px)
+============================================ */
+@media (max-width: 1024px) {
+
+    .main-section {
+        flex-direction: column-reverse;
+        padding-top: 60px;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .main-left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-head {
+        font-size: 38px;
+    }
+
+    .main-right {
+        padding: 130px;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+    }
+
+    .items-wrapper {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 100px 30px;
+    }
+
+    .menu-card {
+        width: 280px;
+    }
+
+    .menu-text {
+        text-align: center;
+        max-width: 560px;
+    }
+
+    .menu-text h2 {
+        font-size: 24px;
+    }
+
+    .learn-more-section {
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 30px;
+        gap: 50px;
+        text-align: center;
+    }
+
+    .learn-more-txt {
+        width: 100%;
+        padding: 0 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        order: 2;
+    }
+
+    .learn-more-txt h2 {
+        font-size: 30px;
+        text-align: center;
+    }
+
+    .learn-more-txt p {
+        text-align: center;
+    }
+
+    .img-sec {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        order: 1;
+        padding-bottom: 20px;
+    }
+
+    .learn-more-img {
+        width: 240px;
+        height: 240px;
+        flex-shrink: 0;
+    }
+
+    .price-tag {
+        position: absolute;
+        right: auto;
+        left: calc(50% + 85px);
+        top: 30px;
+        transform: none;
+    }
+
+    .lets-talk-upper {
+        padding: 0 30px;
+    }
+
+    footer {
+        flex-wrap: wrap;
+        padding: 40px 30px;
+        justify-content: center;
+    }
+
+    .links-sec {
+        flex-wrap: wrap;
+        gap: 30px;
+        padding: 0;
+    }
+
+    .sections {
+        width: 40%;
+    }
+}
+
+
+/* ============================================
+   MOBILE (max-width: 768px)
+============================================ */
+@media (max-width: 768px) {
+
+    /* --- NAVBAR --- */
+    .navbar {
+        background: var(--secondary-color); /* Mobile pe secondary color */
+        padding: 14px 20px;
+        flex-wrap: wrap;
+        position: sticky;
+        top: 0;
+    }
+
+    .hamburger {
+        display: flex; /* Hamburger dikhao */
+    }
+
+    .nav-right .links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        background: var(--secondary-color);
+        border-top: 1px solid var(--blur-effect);
+        overflow: hidden;
+
+        /* Transition magic — max-height 0 se open hogi smoothly */
+        max-height: 0;
+        opacity: 0;
+        padding: 0;
+        pointer-events: none;
+        transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                    opacity   0.35s ease,
+                    padding   0.35s ease;
+    }
+
+    .nav-right .links.open {
+        max-height: 400px;   /* Itna kaafi hai sab links ke liye */
+        opacity: 1;
+        padding: 15px 0 12px;
+        pointer-events: all;
+    }
+
+    .nav-right {
+        width: 100%;
+    }
+
+    .order {
+        margin-top: 5px;
+        font-size: 15px;
+        padding: 8px 24px;
+    }
+
+    /* --- HERO --- */
+    .main-section {
+        padding-top: 40px;
+        padding-bottom: 30px;
+    }
+
+    .main-head {
+        font-size: 28px;
+        text-align: center;
+    }
+
+    .main-right {
+        padding: 100px;
+        width: 220px;
+        height: 220px;
+    }
+
+    .menu-btn {
+        font-size: 14px;
+        padding: 8px 20px;
+    }
+
+    .icons {
+        font-size: 20px;
+    }
+
+    /* --- MENU CARDS --- */
+    .items-wrapper {
+        flex-direction: column;
+        align-items: center;
+        padding: 80px 20px 40px;
+        gap: 0;
+    }
+
+    .menu-card {
+        width: 290px;
+        overflow: visible;
+        margin-top: 70px;
+    }
+
+    .menu-card:first-child {
+        margin-top: 0;
+    }
+
+    .menu-text {
+        text-align: center;
+        padding: 30px 15px 0; /* Price tag ke overlap se bachne ke liye top padding */
+        margin-top: 10px;
+    }
+
+    .menu-text h2 {
+        font-size: 20px;
+        text-align: center;
+    }
+
+    /* --- ABOUT SECTION --- */
+    .learn-more-section {
+        flex-direction: column;
+        padding: 20px 20px 50px; /* Top padding kam kiya */
+        gap: 40px;
+        align-items: center;
+    }
+
+    .learn-more-txt {
+        width: 100%;
+        padding: 0 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        order: 2;
+    }
+
+    .learn-more-txt h2 {
+        font-size: 22px;
+        text-align: center;
+        line-height: 1.4;
+    }
+
+    .learn-more-txt p {
+        text-align: center;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-top: 10px;
+    }
+
+    .img-sec {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        order: 1;
+        padding: 20px 0 30px;   /* price-tag ke liye neeche space */
+    }
+
+    .learn-more-img {
+        width: 190px;
+        height: 190px;
+        flex-shrink: 0;
+        display: block;
+    }
+
+    .price-tag {
+        position: absolute;
+        right: auto;
+        left: calc(50% + 65px);
+        top: 20px;
+        transform: none;
+        padding: 8px 14px;
+        font-size: 13px;
+        border-radius: 16px;
+    }
+        border-radius: 18px;
+    }
+
+    /* --- LET'S TALK --- */
+    .lets-talk-upper {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 0 20px;
+    }
+
+    .lets-talk-txt h2 {
+        font-size: 20px;
+    }
+
+    .lets-talk-bottom p {
+        width: 100%;
+        padding: 0 20px 40px;
+        font-size: 14px;
+    }
+
+    .line {
+        width: 85%;
+        left: 25px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+        flex-direction: column;
+        align-items: center;
+        padding: 40px 20px;
+        gap: 30px;
+    }
+
+    .links-sec {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 25px;
+        padding: 0;
+    }
+
+    .sections {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sections a {
+        font-size: 14px;
+    }
+
+    .logo {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+
+/* ============================================
+   SMALL MOBILE (max-width: 400px)
+============================================ */
+@media (max-width: 400px) {
+    .main-head {
+        font-size: 22px;
+    }
+
+    .menu-card {
+        width: 270px;
+    }
+
+    .learn-more-txt h2 {
+        font-size: 20px;
+    }
+
+    .nav-left {
+        width: 110px;
+        padding: 12px;
+    }
+}
